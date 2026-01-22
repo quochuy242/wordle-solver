@@ -44,11 +44,11 @@ impl Game {
 
     pub fn submit_guess(&mut self, word: &str) -> Result<(), GuessError> {
         if !self.can_guess() {
-            Err(GuessError::GameFinished)
+            return Err(GuessError::GameFinished);
         }
 
         if word.len() != WORD_LEN {
-            Err(GuessError::InvalidLength)
+            return Err(GuessError::InvalidLength);
         }
 
         let result = evaluate(&self.secret, word);
@@ -74,7 +74,7 @@ pub fn evaluate(secret: &str, guess: &str) -> [Cell; WORD_LEN] {
     let mut result = [Cell::Gray; WORD_LEN];
     let mut used = [false; WORD_LEN];
 
-    let g: Vec<char> = secret.chars().collect();
+    let g: Vec<char> = guess.chars().collect();
     let s: Vec<char> = secret.chars().collect();
 
     // Pass Green
